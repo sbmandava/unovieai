@@ -110,7 +110,7 @@ def NAV(base):
       <a href="{base}why-unovie.html"><span class="ic">01</span><span><span class="t">Why Unovie</span><br><span class="s">Veteran founders, built in Austin</span></span></a>
       <div class="msub">Proof &amp; answers</div>
       <a href="{base}resources/case-study-device-certification.html"><span class="ic">02</span><span><span class="t">Case study: AI device certification</span><br><span class="s">12 months, 16 boxes per stream, air-gapped</span></span></a>
-      <a href="{base}resources/case-study-vision-edge.html"><span class="ic">03</span><span><span class="t">Case study: camera AI in a chip fab</span><br><span class="s">1,000 camera feeds, decided on site</span></span></a>
+      <a href="{base}resources/case-study-vision-edge.html"><span class="ic">03</span><span><span class="t">Case study: camera AI in a chip fab</span><br><span class="s">1,000-feed design, decided on site</span></span></a>
       <a href="{base}faq.html"><span class="ic">04</span><span><span class="t">FAQ for buyers</span><br><span class="s">Data, safety, hardware, pilot cost</span></span></a>
     </div></div>
   </nav>
