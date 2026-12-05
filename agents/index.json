@@ -670,7 +670,7 @@
    "type": "resource",
    "title": "Case study: camera AI that decides on site for a semiconductor manufacturer | Unovie.AI",
    "section": "A thousand cameras, and every decision made on site.",
-   "text": "Home / Research / Case study Case study · Vision at the edge · Semiconductor A thousand cameras, and every decision made on site. A semiconductor manufacturer wanted cameras watching every chamber on its lines: 25 cameras per chamber, 40 chambers per site. Nobody can watch a thousand feeds, and sending them all to the cloud would have been slow, expensive and a risk for sensitive footage. They had only a couple of dozen labelled images to start from. We proved the approach in an MVP on their own footage, analysing more than 300 frames per second on site, then designed the site so the vision AI runs next to the cameras, every feed is checked as it arrives, and the video stays in the building. 25 cameras per chamber 40 chambers per site 1,000 camera feeds watched 300+ frames per second analysed on site in the MVP"
+   "text": "Home / Research / Case study Case study · Vision at the edge · Semiconductor A thousand cameras, and every decision made on site. A semiconductor manufacturer wanted cameras watching every chamber on its lines: 25 cameras per chamber, 40 chambers per site. Nobody can watch a thousand feeds, and sending them all to the cloud would have been slow, expensive and a risk for sensitive footage. They had only a couple of dozen labelled images to start from. We proved the approach in an MVP on their own footage, analysing more than 300 frames per second on site, then designed the site so the vision AI runs next to the cameras, every feed is checked as it arrives, and the video stays in the building. 25 cameras per chamber 40 chambers per site 1,000 camera feeds in the site design 300+ frames per second analysed on site in the MVP"
   },
   {
    "id": "resources_case-study-vision-edge#2",
@@ -710,7 +710,7 @@
    "type": "resource",
    "title": "Case study: camera AI that decides on site for a semiconductor manufacturer | Unovie.AI",
    "section": "The same engine, on other lines.",
-   "text": "05 · What carries over The same engine, on other lines. This project was in a chip fab. The same engine is set up for other lines during a pilot, on their own footage. Test stands Watches a test run alongside the sensors and flags anything unusual to the test conductor as it happens. space & aerospace Battery welds and tabs Checks welds and tab alignment in line, together with the process signals for the same cell. battery Robot cells Spots misplaced parts and drifting motions before they turn into scrap or a stopped cell. robotics Conveyors and docks Watches jams, spills and blocked lanes on conveyors and loading docks and alerts the shift lead. material handling"
+   "text": "05 · What carries over The same engine, on other lines. This project was in a chip fab ( more on chip fabs → ). The same engine is set up for other lines during a pilot, on their own footage. Test stands Watches a test run alongside the sensors and flags anything unusual to the test conductor as it happens. space & aerospace Battery welds and tabs Checks welds and tab alignment in line, together with the process signals for the same cell. battery Robot cells Spots misplaced parts and drifting motions before they turn into scrap or a stopped cell. robotics Conveyors and docks Watches jams, spills and blocked lanes on conveyors and loading docks and alerts the shift lead. material handling"
   },
   {
    "id": "resources_case-study-vision-edge#7",
@@ -790,7 +790,7 @@
    "type": "sector",
    "title": "Chip fabs & suppliers | Unovie.AI",
    "section": "Fab utilities that never surprise you.",
-   "text": "Home / Sectors / Chip fabs & suppliers Fab utilities that never surprise you. Pumps, chillers, scrubbers, ultra-pure water and gas systems keep the fab alive. AgentMesh watches them from their own signals through ramp-up and steady state, at the fab and at its gas, chemical and parts suppliers. At the tool, DeepVision checks chamber and wafer images as they arrive. Process and design data never leave the fence. Pilot on your line → Lane B facilities decide 1,000 camera feeds watched on site · case study SEMI E187 evidence for equipment security 0 process data sent off site"
+   "text": "Home / Sectors / Chip fabs & suppliers Fab utilities that never surprise you. Pumps, chillers, scrubbers, ultra-pure water and gas systems keep the fab alive. AgentMesh watches them from their own signals through ramp-up and steady state, at the fab and at its gas, chemical and parts suppliers. At the tool, DeepVision checks chamber and wafer images as they arrive. Process and design data never leave the fence. Pilot on your line → Lane B facilities decide 300+ frames/s analysed on site · fab MVP SEMI E187 evidence for equipment security 0 process data sent off site"
   },
   {
    "id": "sectors_fabs#2",
@@ -822,7 +822,7 @@
    "type": "sector",
    "title": "Chip fabs & suppliers | Unovie.AI",
    "section": "Proven on a fab's own footage.",
-   "text": "04 · Proof Proven on a fab's own footage. A thousand cameras, and every decision made on site. A semiconductor manufacturer wanted cameras on every chamber: 25 per chamber, 40 chambers per site. Starting from about 25 labelled images, we proved the approach in an MVP on their own footage, analysing more than 300 frames per second on site. The video stays in the building, and every flag goes to a person with the frame attached. 1,000 camera feeds 300+ frames/s in the MVP read the case study →"
+   "text": "04 · Proof Proven on a fab's own footage. A thousand cameras, and every decision made on site. A semiconductor manufacturer wanted cameras on every chamber: 25 per chamber, 40 chambers per site. Starting from about 25 labelled images, we proved the approach in an MVP on their own footage, analysing more than 300 frames per second on site. The video stays in the building, and every flag goes to a person with the frame attached. 1,000-feed site design 300+ frames/s in the MVP read the case study →"
   },
   {
    "id": "sectors_fabs#6",

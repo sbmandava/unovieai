@@ -849,7 +849,7 @@ SECTORS=[
   "Pumps, chillers, scrubbers, ultra-pure water and gas systems keep the fab alive. AgentMesh watches them from their own signals through ramp-up and steady state, at the fab and at its gas, chemical and parts suppliers. At the tool, DeepVision checks chamber and wafer images as they arrive. Process and design data never leave the fence.",
   "portal-fab","AgentMesh operator screen for fab utilities: a sub-fab dry pump, its vibration signal and a request to facilities",
   ["sub-fab utilities","supplier plants","IP stays on site"],
-  [("Lane B","facilities decide"),("1,000","camera feeds watched on site · case study"),("SEMI E187","evidence for equipment security"),("0","process data sent off site")],
+  [("Lane B","facilities decide"),("300+","frames/s analysed on site · fab MVP"),("SEMI E187","evidence for equipment security"),("0","process data sent off site")],
   [("/downtime","Utility trips scrap wafers","A failed dry pump or scrubber can take a tool down mid-process. The warning signs are in the vibration and power data, days ahead."),
    ("/yield","Defects found late","A particle or scratch trend often shows up on a replay or after a measurement crosses its limit. By then, wafers are already lost."),
    ("/staff","Ramp with thin crews","New fabs and supplier plants open with fewer experienced facilities engineers than they need."),
@@ -928,7 +928,7 @@ SECTOR_PROOF={
  "fabs":('<div class="disc" style="grid-template-columns:1fr"><a class="dcard rv" href="../resources/case-study-vision-edge.html" data-cursor style="text-decoration:none">'
          '<div class="glow" style="background:var(--accent)"></div><h3>A thousand cameras, and every decision made on site.</h3>'
          '<p>A semiconductor manufacturer wanted cameras on every chamber: 25 per chamber, 40 chambers per site. Starting from about 25 labelled images, we proved the approach in an MVP on their own footage, analysing more than 300 frames per second on site. The video stays in the building, and every flag goes to a person with the frame attached.</p>'
-         '<div class="spec"><span class="chip">1,000 camera feeds</span><span class="chip">300+ frames/s in the MVP</span><span class="chip">read the case study →</span></div></a></div>'),
+         '<div class="spec"><span class="chip">1,000-feed site design</span><span class="chip">300+ frames/s in the MVP</span><span class="chip">read the case study →</span></div></a></div>'),
 }
 
 def sector_page(t):
@@ -1063,7 +1063,7 @@ uc=f'''{HEAD("../","Case study: camera AI that decides on site for a semiconduct
   <div class="tag rv">Case study <span class="o">·</span> Vision at the edge <span class="o">·</span> Semiconductor</div>
   <h1 class="rv" style="margin-top:18px">A thousand cameras, <span class="serif" style="color:var(--accent)">and every decision made on site.</span></h1>
   <p class="lead rv">A semiconductor manufacturer wanted cameras watching every chamber on its lines: 25 cameras per chamber, 40 chambers per site. Nobody can watch a thousand feeds, and sending them all to the cloud would have been slow, expensive and a risk for sensitive footage. They had only a couple of dozen labelled images to start from. We proved the approach in an MVP on their own footage, analysing more than 300 frames per second on site, then designed the site so the vision AI runs next to the cameras, every feed is checked as it arrives, and the video stays in the building.</p>
-  {metrics([("25","cameras per chamber"),("40","chambers per site"),("1,000","camera feeds watched"),("300+","frames per second analysed on site in the MVP")])}
+  {metrics([("25","cameras per chamber"),("40","chambers per site"),("1,000","camera feeds in the site design"),("300+","frames per second analysed on site in the MVP")])}
 </div></section>
 {S("01","At a glance","The engagement.", _ctable(["",""],[("<b>Client</b>","Semiconductor manufacturer (name withheld)"),("<b>Problem</b>","Cameras on every chamber, but no way to watch or act on a thousand feeds in time"),("<b>Starting point</b>","About 25 labelled images and a few videos"),("<b>Scope</b>","25 cameras per chamber · 40 chambers per site · about 21 TB of video a month"),("<b>Deployment</b>","On site, next to the cameras, on NVIDIA Jetson hardware accelerators. No cloud in the decision path"),("<b>Engagement</b>","MVP on the customer's own footage, then a site design sized from the MVP results"),("<b>MVP result</b>","300+ frames per second analysed on site, on the customer's own footage")]))}
 {S("02","The problem","Too many cameras, "+A_+"not enough eyes."+E_, disc([
@@ -1087,7 +1087,7 @@ uc=f'''{HEAD("../","Case study: camera AI that decides on site for a semiconduct
   ("/weld","Battery welds and tabs","Checks welds and tab alignment in line, together with the process signals for the same cell.",["battery"]),
   ("/robot","Robot cells","Spots misplaced parts and drifting motions before they turn into scrap or a stopped cell.",["robotics"]),
   ("/dock","Conveyors and docks","Watches jams, spills and blocked lanes on conveyors and loading docks and alerts the shift lead.",["material handling"])]),
-  "This project was in a chip fab. The same engine is set up for other lines during a pilot, on their own footage.")}
+  "This project was in a chip fab (<a href='../sectors/fabs.html' style='color:var(--accent)'>more on chip fabs →</a>). The same engine is set up for other lines during a pilot, on their own footage.")}
 {S("06","How we start","Small, "+A_+"then site-wide."+E_, _ctable(["Step","What happens"],[
   ("<b>Site audit</b>","No charge, 1–2 days. An engineer walks your floor, looks at your cameras and network, and picks the first tools to watch."),
   ("<b>6-week pilot</b>","A handful of cameras on one tool, on your own footage, with a results report you can check."),
