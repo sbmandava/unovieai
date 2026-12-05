@@ -39,7 +39,7 @@ Packaged domain kits, deployed in weeks:
 
 ## Sectors
 - [Battery & energy storage](https://unovie.ai/sectors/battery.html): cell lines and storage sites.
-- [Chip fabs & suppliers](https://unovie.ai/sectors/fabs.html): fab utilities and supplier plants.
+- [Chip fabs & suppliers](https://unovie.ai/sectors/fabs.html): fab utilities, cameras at the tool and supplier plants.
 - [Space & aerospace](https://unovie.ai/sectors/space.html): test stands and vehicle lines.
 - [Robotics, drones & autonomy](https://unovie.ai/sectors/robotics.html): robot cells, drones and vessels.
 - [Defense & dual-use](https://unovie.ai/sectors/defense.html): shipyards and dual-use factories.

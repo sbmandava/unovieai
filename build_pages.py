@@ -846,19 +846,21 @@ SECTORS=[
   "Pilot on one cell line or one storage site: replay of past weld and formation data in weeks 1–2, live in-line flags in weeks 3–6."),
  ("fabs","Chip fabs &amp; suppliers","Fab utilities · supplier plants",
   "Fab utilities that "+A_+"never surprise you."+E_,
-  "Pumps, chillers, scrubbers, ultra-pure water and gas systems keep the fab alive. AgentMesh watches them from their own signals through ramp-up and steady state, at the fab and at its gas, chemical and parts suppliers. Process and design data never leave the fence.",
+  "Pumps, chillers, scrubbers, ultra-pure water and gas systems keep the fab alive. AgentMesh watches them from their own signals through ramp-up and steady state, at the fab and at its gas, chemical and parts suppliers. At the tool, DeepVision checks chamber and wafer images as they arrive. Process and design data never leave the fence.",
   "portal-fab","AgentMesh operator screen for fab utilities: a sub-fab dry pump, its vibration signal and a request to facilities",
   ["sub-fab utilities","supplier plants","IP stays on site"],
-  [("Lane B","facilities decide"),("Weeks","to learn a baseline during ramp"),("SEMI E187","evidence for equipment security"),("0","process data sent off site")],
+  [("Lane B","facilities decide"),("1,000","camera feeds watched on site · case study"),("SEMI E187","evidence for equipment security"),("0","process data sent off site")],
   [("/downtime","Utility trips scrap wafers","A failed dry pump or scrubber can take a tool down mid-process. The warning signs are in the vibration and power data, days ahead."),
+   ("/yield","Defects found late","A particle or scratch trend often shows up on a replay or after a measurement crosses its limit. By then, wafers are already lost."),
    ("/staff","Ramp with thin crews","New fabs and supplier plants open with fewer experienced facilities engineers than they need."),
    ("/ip","Design and process IP","Fab data is among the most guarded in industry. Cloud analytics is usually a non-starter.")],
   [("/utilities","Fab Utilities Watch","Pumps, chillers, scrubbers, UPW and gas systems watched continuously. Findings go to facilities as a Lane B request with the evidence attached.",["Lane B","work order drafted"]),
+   ("/vision","Vision Quality Inspection","Cameras on chambers and tools checked as each frame arrives, next to the camera on NVIDIA Jetson AGX Thor. Particles, scratches and misalignment are flagged with the frame attached, to the engineer who owns that chamber. Images stay on the floor.",["DeepVision","proof frame"]),
    ("/electrical","Electrical Health","Drives, tool power, UPS and switchgear: early signs of arcing and insulation failure, from power-quality and partial-discharge signals.",["power quality","partial discharge"]),
    ("/network","Factory Network Watch","Unusual commands and unauthorized writes on the tool and facilities network, with evidence for equipment-security reviews.",["SEMI E187","audit evidence"])],
-  [("Vibration and ultrasonic sensors on rotating equipment","read-only"),("Facilities monitoring and SCADA","read-only"),("Power-quality meters and switchgear","read-only"),("Tool and facilities network traffic","passive copy"),("Work-order system (e.g. SAP, Maximo)","work orders out"),("Facilities alarm system","alarm input only")],
-  "AgentMesh never changes a tool recipe or a facilities setpoint. It raises requests; your facilities team and control systems decide.",
-  "Pilot on one sub-fab bay or one supplier plant: replay of past utilities data in weeks 1–2, live Lane B requests in weeks 3–6."),
+  [("Vibration and ultrasonic sensors on rotating equipment","read-only"),("Cameras on chambers and tools","read-only"),("Inspection tool images","read-only"),("Facilities monitoring and SCADA","read-only"),("Power-quality meters and switchgear","read-only"),("Tool and facilities network traffic","passive copy"),("Work-order system (e.g. SAP, Maximo)","work orders out"),("Facilities alarm system","alarm input only")],
+  "AgentMesh never changes a tool recipe or a facilities setpoint. It raises requests; your engineers, facilities team and control systems decide.",
+  "Pilot on one sub-fab bay, one set of chamber cameras or one supplier plant: replay of past utilities data or footage in weeks 1–2, live Lane B requests in weeks 3–6."),
  ("space","Space &amp; aerospace","Test stands · vehicle lines",
   "Every test run watched. "+A_+"Every flight part traced."+E_,
   "Launch-vehicle, engine and spacecraft programs run more tests than people can watch channel by channel. AgentMesh flags anomalies to the test conductor during a run, beside your qualified test system, and drafts the post-test report and quality records. Export-controlled data stays on site.",
@@ -921,8 +923,19 @@ SECTORS=[
   "Pilot on one balance-of-plant area during commissioning or operation: replay in weeks 1–2, live flags and drafted condition reports in weeks 3–6."),
 ]
 
+# Optional proof block per sector, shown before the pilot (links a case study)
+SECTOR_PROOF={
+ "fabs":('<div class="disc" style="grid-template-columns:1fr"><a class="dcard rv" href="../resources/case-study-vision-edge.html" data-cursor style="text-decoration:none">'
+         '<div class="glow" style="background:var(--accent)"></div><h3>A thousand cameras, and every decision made on site.</h3>'
+         '<p>A semiconductor manufacturer wanted cameras on every chamber: 25 per chamber, 40 chambers per site. Starting from about 25 labelled images, we proved the approach in an MVP on their own footage, analysing more than 300 frames per second on site. The video stays in the building, and every flag goes to a person with the frame attached.</p>'
+         '<div class="spec"><span class="chip">1,000 camera feeds</span><span class="chip">300+ frames/s in the MVP</span><span class="chip">read the case study →</span></div></a></div>'),
+}
+
 def sector_page(t):
     slug,name,tag,h1,lead,img,alt,chips,kpis,pains,jobs,conn,never,pilot=t
+    proof=SECTOR_PROOF.get(slug,"")
+    pnum="05" if proof else "04"
+    proof_sec=(S("04","Proof","Proven on "+A_+"a fab's own footage."+E_, proof)+"\n") if proof else ""
     plain=re.sub('<[^>]+>','',name).replace("&amp;","&")
     head=HEAD("../", f"{plain} | Unovie.AI", re.sub('<[^>]+>','',lead)[:155])
     ch="".join(f'<span class="chip">{c}</span>' for c in chips)
@@ -939,7 +952,7 @@ def sector_page(t):
 {S("01","The problem","What gets "+A_+"in the way."+E_, disc([(a,b,c,[]) for a,b,c in pains]))}
 {S("02","The agentic jobs","What AgentMesh "+A_+"does here."+E_, disc(jobs), "Each job is a packaged domain kit. A pod can run several.")}
 {S("03","What it connects to","Into the systems "+A_+"you already run."+E_, _ctable(["System","How AgentMesh uses it"], conn)+_never(never), "Everything is read-only unless the table says otherwise.")}
-{S("04","The pilot","Six weeks, "+A_+"on your own data."+E_, steps([("Site audit · no charge","An engineer spends 1–2 days on site reviewing your sensors, network and control systems. Nothing is signed yet."),("Weeks 1–2","Read-only connection, baselines from your history, replay of past events."),("Weeks 3–6","Live findings, drafted records and a measured latency report."),("Week 6","Results review and a signed evidence pack.")]), pilot, "pilot")}
+{proof_sec}{S(pnum,"The pilot","Six weeks, "+A_+"on your own data."+E_, steps([("Site audit · no charge","An engineer spends 1–2 days on site reviewing your sensors, network and control systems. Nothing is signed yet."),("Weeks 1–2","Read-only connection, baselines from your history, replay of past events."),("Weeks 3–6","Live findings, drafted records and a measured latency report."),("Week 6","Results review and a signed evidence pack.")]), pilot, "pilot")}
 <section id="contact"><div class="wrap"><div class="cta-final rv">
   <div class="tag" style="color:var(--accent);justify-content:center;display:flex">{name}</div>
   <h2 style="margin-top:16px">See how our systems can help <span class="serif" style="color:var(--accent)">your line</span>.</h2>
@@ -1293,7 +1306,7 @@ Packaged domain kits, deployed in weeks:
 
 ## Sectors
 - [Battery & energy storage]({_u('sectors/battery.html')}): cell lines and storage sites.
-- [Chip fabs & suppliers]({_u('sectors/fabs.html')}): fab utilities and supplier plants.
+- [Chip fabs & suppliers]({_u('sectors/fabs.html')}): fab utilities, cameras at the tool and supplier plants.
 - [Space & aerospace]({_u('sectors/space.html')}): test stands and vehicle lines.
 - [Robotics, drones & autonomy]({_u('sectors/robotics.html')}): robot cells, drones and vessels.
 - [Defense & dual-use]({_u('sectors/defense.html')}): shipyards and dual-use factories.
